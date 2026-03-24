@@ -1,3 +1,4 @@
+⭐ Star this repo if you find it useful
 # CodeSense AI — Intelligent Code Reviewer
 
 CodeSense AI is an AI-powered repository analysis platform that reviews GitHub projects, detects bugs, explains code logic, and suggests improvements automatically.
