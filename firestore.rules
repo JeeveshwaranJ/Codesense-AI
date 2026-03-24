@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: userId (UID)
+    // Fields:
+    //   - uid: string (required)
+    //   - email: string (required, email format)
+    //   - displayName: string (optional)
+    //   - photoURL: string (optional)
+    //   - role: string (required, 'admin' or 'user')
+    //
+    // Collection: repositories
+    // Document ID: repoId (auto-generated)
+    // Fields:
+    //   - owner: string (required)
+    //   - repo: string (required)
+    //   - defaultBranch: string (required)
+    //   - tree: list (required)
+    //   - languages: map (required)
+    //   - userId: string (required, owner UID)
+    //   - createdAt: timestamp (required)
+    //
+    // Collection: analyses
+    // Document ID: analysisId (auto-generated)
+    // Fields:
+    //   - repoId: string (required)
+    //   - fileReviews: map (required)
+    //   - summary: string (required)
+    //   - userId: string (required, owner UID)
+    //   - createdAt: timestamp (required)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read, write: if false; // No more user profiles
+    }
+
+    match /repositories/{repoId} {
+      allow read, create: if true;
+      allow update, delete: if true; // In a real public app, you might want to restrict this, but for "removing login" we'll make it open
+    }
+
+    match /analyses/{analysisId} {
+      allow read, create: if true;
+      allow update, delete: if true;
+    }
+
+    match /test/connection {
+      allow read: if true;
+    }
+  }
+}

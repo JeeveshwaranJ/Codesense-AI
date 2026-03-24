@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "users": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] }
+      },
+      "required": ["uid", "email"]
+    },
+    "repositories": {
+      "title": "Repository",
+      "description": "Analyzed repository metadata",
+      "type": "object",
+      "properties": {
+        "owner": { "type": "string" },
+        "repo": { "type": "string" },
+        "defaultBranch": { "type": "string" },
+        "tree": { "type": "array" },
+        "languages": { "type": "object" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["owner", "repo", "userId"]
+    },
+    "analyses": {
+      "title": "Analysis",
+      "description": "AI Code Review results",
+      "type": "object",
+      "properties": {
+        "repoId": { "type": "string" },
+        "fileReviews": { "type": "object" },
+        "summary": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["repoId", "userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User profiles"
+    },
+    "/repositories/{repoId}": {
+      "schema": "repositories",
+      "description": "Stored repository data"
+    },
+    "/analyses/{analysisId}": {
+      "schema": "analyses",
+      "description": "AI analysis results"
+    }
+  }
+}
